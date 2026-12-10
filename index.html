@@ -740,7 +740,8 @@
         }
 
         /* =====================================
-           CLOSING MESSAGE
+           UPDATED CLOSING MESSAGE
+           SOFT BLURRED BACKGROUND
         ===================================== */
 
         .closing-blessing {
@@ -787,6 +788,26 @@
             );
         }
 
+        /* NEW BACKGROUND BEHIND CLOSING TEXT */
+
+        .closing-text-box {
+            width: 100%;
+
+            padding: 16px 14px;
+
+            background: rgba(255, 252, 245, 0.85);
+
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+
+            border-top: 1.5px solid var(--border-gold);
+            border-bottom: 1px solid var(--border-gold);
+
+            border-radius: 8px;
+
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        }
+
         .closing-blessing h3 {
             font-family: 'Playfair Display', serif;
             font-style: italic;
@@ -819,7 +840,9 @@
             margin-top: 10px;
         }
 
-        /* SMALL SCREEN SPACING */
+        /* =====================================
+           SMALL SCREEN SPACING
+        ===================================== */
 
         @media (max-width: 360px) {
 
@@ -1138,7 +1161,7 @@
 
         </button>
 
-        <!-- CLOSING MESSAGE -->
+        <!-- UPDATED CLOSING MESSAGE -->
 
         <footer class="closing-blessing animate-fade">
 
@@ -1148,18 +1171,24 @@
 
             </div>
 
-            <h3>
+            <!-- BLURRED BACKGROUND ONLY BEHIND TEXT -->
 
-                In Sha Allah
+            <div class="closing-text-box">
 
-            </h3>
+                <h3>
 
-            <p>
+                    In Sha Allah
 
-                We look forward to celebrating this blessed
-                occasion with you. Kindly remember us in your duas.
+                </h3>
 
-            </p>
+                <p>
+
+                    We look forward to celebrating this blessed
+                    occasion with you. Kindly remember us in your duas.
+
+                </p>
+
+            </div>
 
             <div class="closing-ornament" aria-hidden="true">
 
