@@ -1,8 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#edeae4">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>IBRAHIM & NAJIYA Wedding Invitation</title>
@@ -863,7 +864,35 @@
 
         }
 
-    </style>
+    
+/* Refined luxury layout and motion */
+:root{color-scheme:only light;--ease:cubic-bezier(.22,.61,.36,1)}
+html{color-scheme:only light;scroll-behavior:smooth}
+body{align-items:flex-start;overflow-x:hidden;user-select:auto}
+body:not(.opened){overflow:hidden}
+.container{padding:clamp(48px,14vw,68px) 25px 24px;isolation:isolate;overflow:hidden;background-image:linear-gradient(rgba(255,252,245,.22),rgba(255,252,245,.22)),url('WhatsApp Image 2026-05-31 at 3.59.52 PM.jpeg');background-size:100% auto;transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.container::before{inset:7px;border-color:#b38f4d}.container::after{inset:12px;border-color:rgba(179,143,77,.45)}
+.bismillah{font-size:clamp(16px,4.6vw,19px);line-height:1.55;margin:0;max-width:340px}
+.container>.invitation-text{margin-top:13px;font-size:10px;letter-spacing:2.5px}
+.couple-names{margin:15px 0 12px}.name{font-size:clamp(25px,7.4vw,34px);line-height:1.18;overflow-wrap:normal;letter-spacing:.5px;color:var(--dark-gold)}
+.ampersand{margin:4px 0;font-size:23px;color:var(--primary-gold)}
+.announcement{margin:0 0 17px;line-height:1.6;max-width:340px;letter-spacing:.3px}
+.event-card{padding:16px 13px 14px;margin:0 0 12px;background:rgba(255,252,246,.94);border:1px solid #c8ac76;box-shadow:inset 0 0 0 4px rgba(179,143,77,.07),0 5px 18px #6646140b}
+.event-card:hover{transform:none;box-shadow:inset 0 0 0 4px rgba(179,143,77,.07),0 5px 18px #6646140b}
+.event-title{margin-bottom:7px;padding-bottom:8px}.scratch-container{height:124px;margin-top:7px;border:1px solid #c8ac76}.scratch-content{padding:8px}.scratch-canvas{transition:opacity .55s var(--ease)}
+.location-box{margin-top:10px;padding:11px 8px;letter-spacing:1.3px}.location-box:active,.calendar-button:active,.splash-btn:active{transform:scale(.97)}
+.footer-blessing{margin:0;padding:12px 10px;background:rgba(255,252,245,.82);line-height:1.65;border-bottom:1px solid var(--border-gold)}
+.countdown-section{margin:13px 0 0;padding-top:12px}.countdown-title{margin-bottom:9px}.countdown-container{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.countdown-box{width:auto;padding:9px 0}.countdown-box:hover{transform:none}.countdown-value{font-variant-numeric:tabular-nums}.countdown-value.tick{animation:tickIn .35s var(--ease)}
+.compliments{margin:15px 0 2px;line-height:1.7;letter-spacing:1.4px}.calendar-button{margin-top:10px;padding:12px 23px}.closing-blessing{margin-top:14px;padding:0;max-width:100%}.closing-divider{margin-bottom:7px;font-size:19px}.closing-text-box{padding:12px 10px}.closing-blessing h3{font-size:22px;margin-bottom:5px}.closing-blessing p{line-height:1.6}.closing-ornament{margin-top:5px;font-size:20px}
+.splash-overlay{isolation:isolate;transition:opacity .9s var(--ease),transform .9s var(--ease);overflow:hidden}.splash-overlay.hidden{transform:scale(1.045)}.splash-overlay .name{animation:coverIn .9s var(--ease) both}.splash-overlay .invitation-text{animation:coverIn .9s .15s var(--ease) both}.splash-btn{animation:coverIn .9s .3s var(--ease) both;margin-top:14px}.splash-overlay.hidden .splash-btn{animation:none;transform:scale(.96)}
+.animate-fade,.animate-name{opacity:1;transform:none;filter:none;letter-spacing:inherit}.name.animate-name{letter-spacing:.5px}.motion .animate-fade,.motion .animate-name{opacity:0;transform:translateY(14px);transition:opacity .75s var(--ease),transform .85s var(--ease);transition-delay:var(--delay,0ms)}.motion .animate-fade.appear,.motion .animate-name.appear{opacity:1;transform:none;filter:none}.motion .animate-name.appear{letter-spacing:.5px}
+.audio-control{top:max(14px,env(safe-area-inset-top));right:14px;transition:transform .2s}.audio-control:active{transform:scale(.92)}.audio-control.playing{animation:musicPulse 3s ease-in-out infinite}
+@keyframes coverIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes tickIn{from{opacity:.45;transform:translateY(3px)}to{opacity:1;transform:none}}@keyframes musicPulse{50%{box-shadow:0 0 0 5px rgba(179,143,77,.13)}}
+.reveal-direct{border:0;background:none;color:var(--dark-gold);font:600 10px Montserrat,sans-serif;text-decoration:underline;padding:8px;cursor:pointer}.reveal-direct[hidden]{display:none}
+@media(max-width:360px){.container{padding-left:21px;padding-right:21px}.name{font-size:25px}.countdown-label{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.motion .animate-fade,.motion .animate-name{opacity:1;transform:none}}
+
+</style>
 </head>
 
 <body>
@@ -883,14 +912,14 @@
 
     <!-- MUSIC CONTROL -->
 
-    <div
+    <button type="button" aria-label="Toggle music"
         class="audio-control"
         id="audio-toggle"
         style="display: none;">
 
         🔊
 
-    </div>
+    </button>
 
     <!-- FIRST PAGE -->
 
@@ -1210,6 +1239,7 @@
             "2027-01-17T11:00:00+05:30"
         ).getTime();
 
+        function setCount(id,value){const el=document.getElementById(id),next=String(value).padStart(2,'0');if(el.textContent.trim()!==next){el.textContent=next;el.classList.remove('tick');void el.offsetWidth;el.classList.add('tick');}}
         function updateCountdown() {
 
             const now = new Date().getTime();
@@ -1248,17 +1278,13 @@
                 (difference % (1000 * 60)) / 1000
             );
 
-            document.getElementById("days").innerText =
-                d < 10 ? "0" + d : d;
+            setCount("days", d);
 
-            document.getElementById("hours").innerText =
-                h < 10 ? "0" + h : h;
+            setCount("hours", h);
 
-            document.getElementById("minutes").innerText =
-                m < 10 ? "0" + m : m;
+            setCount("minutes", m);
 
-            document.getElementById("seconds").innerText =
-                s < 10 ? "0" + s : s;
+            setCount("seconds", s);
 
         }
 
@@ -1285,44 +1311,18 @@
 
             mainContainer.classList.add('show');
 
-            /* FADE ANIMATIONS */
-
-            const fadingElements =
-                document.querySelectorAll('.animate-fade');
-
-            fadingElements.forEach((el, index) => {
-
-                setTimeout(() => {
-
-                    el.classList.add('appear');
-
-                }, index * 200);
-
-            });
-
-            /* NAME ANIMATIONS */
-
-            setTimeout(() => {
-
-                document.getElementById('bride-name')
-                    .classList.add('appear');
-
-            }, 400);
-
-            setTimeout(() => {
-
-                document.getElementById('with-text')
-                    .style.transform = 'scale(1.1)';
-
-            }, 800);
-
-            setTimeout(() => {
-
-                document.getElementById('groom-name')
-                    .classList.add('appear');
-
-            }, 1000);
-
+            document.body.classList.add('opened');
+            this.disabled = true;
+            window.scrollTo(0,0);
+            const elements = [...document.querySelectorAll('.animate-fade,.animate-name')];
+            if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.body.classList.add('motion');
+                const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+                    if(entry.isIntersecting){entry.target.classList.add('appear');observer.unobserve(entry.target);}
+                }), {threshold:0.08});
+                elements.forEach((el,i)=>{el.style.setProperty('--delay', (i<5?i*90:0)+'ms');observer.observe(el);});
+            }
+            setTimeout(()=>document.getElementById('splash').remove(),950);
             /* START BACKGROUND MUSIC */
 
             const audio =
@@ -1354,6 +1354,8 @@
         const audioEl =
             document.getElementById('bg-audio');
 
+        audioEl.addEventListener('playing',()=>audioBtn.classList.add('playing'));
+        audioEl.addEventListener('pause',()=>audioBtn.classList.remove('playing'));
         audioBtn.addEventListener('click', () => {
 
             if (audioEl.paused) {
@@ -1388,151 +1390,21 @@
         ===================================== */
 
         function initScratchCard(canvasId) {
-
-            const canvas =
-                document.getElementById(canvasId);
-
-            const ctx = canvas.getContext('2d');
-
-            const container = canvas.parentElement;
-
-            canvas.width = container.offsetWidth;
-
-            canvas.height = container.offsetHeight;
-
-            ctx.fillStyle = '#c9a86a';
-
-            ctx.fillRect(
-                0,
-                0,
-                canvas.width,
-                canvas.height
-            );
-
-            /* GOLD DECORATIVE PATTERN */
-
-            ctx.fillStyle = '#ebd59b';
-
-            for (let i = 0; i < canvas.width; i += 15) {
-
-                for (let j = 0; j < canvas.height; j += 15) {
-
-                    if ((i + j) % 30 === 0) {
-
-                        ctx.beginPath();
-
-                        ctx.arc(
-                            i,
-                            j,
-                            1.5,
-                            0,
-                            Math.PI * 2
-                        );
-
-                        ctx.fill();
-
-                    }
-
-                }
-
-            }
-
-            /* SCRATCH CARD TEXT */
-
-            ctx.font = 'bold 11px "Montserrat", sans-serif';
-
-            ctx.fillStyle = '#4a3814';
-
-            ctx.textAlign = 'center';
-
-            ctx.textBaseline = 'middle';
-
-            ctx.fillText(
-                'SCRATCH TO REVEAL DETAILS',
-                canvas.width / 2,
-                canvas.height / 2
-            );
-
-            let isDrawing = false;
-
-            function scratch(e) {
-
-                if (!isDrawing) return;
-
-                const rect =
-                    canvas.getBoundingClientRect();
-
-                const clientX = e.touches
-                    ? e.touches[0].clientX
-                    : e.clientX;
-
-                const clientY = e.touches
-                    ? e.touches[0].clientY
-                    : e.clientY;
-
-                const x = clientX - rect.left;
-
-                const y = clientY - rect.top;
-
-                ctx.globalCompositeOperation =
-                    'destination-out';
-
-                ctx.beginPath();
-
-                ctx.arc(
-                    x,
-                    y,
-                    22,
-                    0,
-                    Math.PI * 2
-                );
-
-                ctx.fill();
-
-            }
-
-            canvas.addEventListener('mousedown', () => {
-
-                isDrawing = true;
-
-            });
-
-            canvas.addEventListener('touchstart', () => {
-
-                isDrawing = true;
-
-            });
-
-            canvas.addEventListener(
-                'mousemove',
-                scratch
-            );
-
-            canvas.addEventListener(
-                'touchmove',
-                scratch
-            );
-
-            window.addEventListener('mouseup', () => {
-
-                isDrawing = false;
-
-            });
-
-            window.addEventListener('touchend', () => {
-
-                isDrawing = false;
-
-            });
-
-            window.addEventListener('touchcancel', () => {
-
-                isDrawing = false;
-
-            });
-
+            const canvas=document.getElementById(canvasId), ctx=canvas.getContext('2d',{willReadFrequently:true});
+            const rect=canvas.getBoundingClientRect(), w=rect.width,h=rect.height,dpr=Math.min(2,devicePixelRatio||1);
+            const direct=document.createElement('button');direct.type='button';direct.className='reveal-direct';direct.textContent='Reveal details without scratching';canvas.parentElement.after(direct);
+            let drawing=false,done=false,last=null,checks=0;
+            function reveal(){done=true;drawing=false;canvas.style.opacity='0';canvas.style.pointerEvents='none';direct.hidden=true;}
+            direct.addEventListener('click',reveal);
+            if(!ctx||!w||!h){reveal();return;}
+            canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.scale(dpr,dpr);
+            const gradient=ctx.createLinearGradient(0,0,w,h);gradient.addColorStop(0,'#e6cf99');gradient.addColorStop(.5,'#c5a15d');gradient.addColorStop(1,'#e4c88c');ctx.fillStyle=gradient;ctx.fillRect(0,0,w,h);
+            ctx.fillStyle='#f4e4b8';for(let x=8;x<w;x+=15)for(let y=8;y<h;y+=15){ctx.beginPath();ctx.arc(x,y,1,0,Math.PI*2);ctx.fill();}
+            ctx.fillStyle='#493511';ctx.font='bold 10px Montserrat,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('SCRATCH TO REVEAL DETAILS',w/2,h/2);
+            ctx.globalCompositeOperation='destination-out';ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=40;
+            function scratch(e){if(!drawing||done)return;const r=canvas.getBoundingClientRect(),p={x:(e.clientX-r.left)*w/r.width,y:(e.clientY-r.top)*h/r.height};ctx.beginPath();if(last){ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();}else{ctx.arc(p.x,p.y,20,0,Math.PI*2);ctx.fill();}last=p;if(++checks%5===0){const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;let clear=0,total=0;for(let i=3;i<data.length;i+=64){total++;if(data[i]<40)clear++;}if(clear/total>.42)reveal();}}
+            canvas.addEventListener('pointerdown',e=>{if(done)return;drawing=true;last=null;canvas.setPointerCapture(e.pointerId);scratch(e);});canvas.addEventListener('pointermove',scratch);['pointerup','pointercancel','lostpointercapture'].forEach(type=>canvas.addEventListener(type,()=>{drawing=false;last=null;}));
         }
-
 
         /* =====================================
            ADD TO CALENDAR FUNCTIONALITY
