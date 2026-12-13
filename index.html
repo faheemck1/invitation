@@ -892,6 +892,9 @@ body:not(.opened){overflow:hidden}
 @media(max-width:360px){.container{padding-left:21px;padding-right:21px}.name{font-size:25px}.countdown-label{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.motion .animate-fade,.motion .animate-name{opacity:1;transform:none}}
 
+
+.monogram{width:100px;height:100px;display:grid;place-content:center;grid-auto-flow:column;align-items:center;gap:5px;border:3px double #b38f4d;border-radius:50%;background:#fffaf0d9;color:#664614;font:32px 'Playfair Display',serif;margin-bottom:16px;animation:coverIn 1s both}.monogram i{font-size:20px;color:#98743b}
+.date-circles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start;margin:12px 0}.date-circles .date-circle{width:100%;height:auto;aspect-ratio:1;border-radius:50%;margin:0;background:#fffaf0}.date-circle .scratch-content{font:700 clamp(16px,5vw,25px) 'Cinzel',serif;color:#664614}.date-circles .reveal-direct{font-size:9px;padding:3px;grid-row:2}.date-details{margin:12px 0 0}.rsvp-card,.dua-card{width:100%;margin:18px 0 0;padding:18px 14px;border:1px solid #c8ac76;border-radius:8px;background:rgba(255,250,240,.9);backdrop-filter:blur(5px);color:#664614}.rsvp-card h2{font:700 24px 'Playfair Display',serif;margin:5px 0}.rsvp-card p,.dua-card p{font:italic 15px/1.6 'Playfair Display',serif;margin:6px 0 12px}.rsvp-ornament{color:#b38f4d;font-size:23px}.rsvp-card form{display:grid;gap:11px;text-align:left}.rsvp-card label{display:grid;gap:5px;font:600 12px Montserrat,sans-serif}.rsvp-card label[hidden]{display:none}.rsvp-card input,.rsvp-card select,.rsvp-card textarea{width:100%;padding:10px;border:1px solid #c8ac76;border-radius:5px;background:#fffdf8;color:#2f3d35;font-family:Montserrat,sans-serif;font-size:16px}.rsvp-card .calendar-button{width:100%;margin:4px 0}.rsvp-card small{display:block;font-size:11px;margin-top:10px}.dua-card p[lang=ar]{font:24px/1.9 serif;margin:0 0 8px}.dua-card p:last-child{margin:0}
 </style>
 </head>
 
@@ -924,6 +927,7 @@ body:not(.opened){overflow:hidden}
     <!-- FIRST PAGE -->
 
     <div class="splash-overlay" id="splash">
+<div class="monogram" aria-hidden="true">I <i>&amp;</i> N</div>
 
         <h2
             class="name"
@@ -1011,42 +1015,16 @@ body:not(.opened){overflow:hidden}
                 class="invitation-text"
                 style="margin: 5px 0 8px 0; font-size: 10px; text-shadow: none;">
 
-                Scratch box below to reveal details
+                Scratch each circle to reveal the date
 
             </p>
 
-            <!-- SCRATCH CARD -->
-
-            <div class="scratch-container">
-
-                <div class="scratch-content">
-
-                    <p class="details-text">
-
-                        <strong>Date:</strong>
-                        January 17th, 2027
-
-                        <br>
-
-                        <strong>Time:</strong>
-                        11:00 AM
-
-                        <br>
-
-                        <strong>Venue:</strong>
-                        Mangalassery
-
-                    </p>
-
-                </div>
-
-                <canvas
-                    class="scratch-canvas"
-                    id="canvas-nikah">
-                </canvas>
-
+            <div class="date-circles">
+              <div class="date-item"><div class="scratch-container date-circle"><div class="scratch-content">17</div><canvas class="scratch-canvas" id="canvas-nikah" aria-label="Reveal day"></canvas></div></div>
+              <div class="date-item"><div class="scratch-container date-circle"><div class="scratch-content">JAN</div><canvas class="scratch-canvas" id="canvas-month" aria-label="Reveal month"></canvas></div></div>
+              <div class="date-item"><div class="scratch-container date-circle"><div class="scratch-content">2027</div><canvas class="scratch-canvas" id="canvas-year" aria-label="Reveal year"></canvas></div></div>
             </div>
-
+            <p class="details-text date-details">Sunday · 11:00 AM<br><strong>Mangalassery</strong></p>
             <!-- GOOGLE MAPS LOCATION -->
 
             <a
@@ -1190,6 +1168,18 @@ body:not(.opened){overflow:hidden}
 
         </button>
 
+        <section class="rsvp-card animate-fade" aria-labelledby="rsvp-title">
+          <div class="rsvp-ornament">❦</div><h2 id="rsvp-title">Kindly RSVP</h2>
+          <p>We would love to know if you can join us.</p>
+          <form id="rsvp-form">
+            <label>Your name<input name="guestName" required maxlength="100" autocomplete="name" placeholder="Full name"></label>
+            <label>Will you attend?<select name="attendance" id="attendance" required><option value="">Please select</option><option value="Yes">Joyfully accepts</option><option value="No">Regretfully declines</option></select></label>
+            <label id="guest-field">Number of guests (including you)<input type="number" name="guests" min="1" max="99" value="1" required></label>
+            <label>Message (optional)<textarea name="message" rows="3" maxlength="500" placeholder="Your wishes or duas"></textarea></label>
+            <button class="calendar-button" type="submit">Send RSVP via WhatsApp</button>
+          </form><small>WhatsApp opens with your response. Tap Send to confirm.</small>
+        </section>
+        <section class="dua-card animate-fade"><p lang="ar" dir="rtl">بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p><p>May Allah bless you both, shower His blessings upon you, and unite you in goodness.</p></section>
         <!-- UPDATED CLOSING MESSAGE -->
 
         <footer class="closing-blessing animate-fade">
@@ -1339,7 +1329,7 @@ body:not(.opened){overflow:hidden}
 
             /* INITIALIZE SCRATCH CARD */
 
-            initScratchCard('canvas-nikah');
+            ['canvas-nikah','canvas-month','canvas-year'].forEach(initScratchCard);
 
         });
 
@@ -1400,7 +1390,7 @@ body:not(.opened){overflow:hidden}
             canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.scale(dpr,dpr);
             const gradient=ctx.createLinearGradient(0,0,w,h);gradient.addColorStop(0,'#e6cf99');gradient.addColorStop(.5,'#c5a15d');gradient.addColorStop(1,'#e4c88c');ctx.fillStyle=gradient;ctx.fillRect(0,0,w,h);
             ctx.fillStyle='#f4e4b8';for(let x=8;x<w;x+=15)for(let y=8;y<h;y+=15){ctx.beginPath();ctx.arc(x,y,1,0,Math.PI*2);ctx.fill();}
-            ctx.fillStyle='#493511';ctx.font='bold 10px Montserrat,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('SCRATCH TO REVEAL DETAILS',w/2,h/2);
+            ctx.fillStyle='#493511';ctx.font='bold 10px Montserrat,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('SCRATCH',w/2,h/2);
             ctx.globalCompositeOperation='destination-out';ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=40;
             function scratch(e){if(!drawing||done)return;const r=canvas.getBoundingClientRect(),p={x:(e.clientX-r.left)*w/r.width,y:(e.clientY-r.top)*h/r.height};ctx.beginPath();if(last){ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();}else{ctx.arc(p.x,p.y,20,0,Math.PI*2);ctx.fill();}last=p;if(++checks%5===0){const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;let clear=0,total=0;for(let i=3;i<data.length;i+=64){total++;if(data[i]<40)clear++;}if(clear/total>.42)reveal();}}
             canvas.addEventListener('pointerdown',e=>{if(done)return;drawing=true;last=null;canvas.setPointerCapture(e.pointerId);scratch(e);});canvas.addEventListener('pointermove',scratch);['pointerup','pointercancel','lostpointercapture'].forEach(type=>canvas.addEventListener(type,()=>{drawing=false;last=null;}));
@@ -1486,7 +1476,12 @@ body:not(.opened){overflow:hidden}
 
         });
 
-    </script>
+    
+const rsvp=document.getElementById('rsvp-form');
+const attendance=document.getElementById('attendance');
+attendance.addEventListener('change',()=>{const no=attendance.value==='No';document.getElementById('guest-field').hidden=no;rsvp.elements.guests.disabled=no;});
+rsvp.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(rsvp);const msg=['Assalamu Alaikum!','RSVP – Ibrahim & Najiya Nikah','Name: '+f.get('guestName'),'Attendance: '+f.get('attendance'),'Guests: '+(f.get('attendance')==='No'?'0':f.get('guests')),'Message: '+(f.get('message')||'—')].join('\n');window.location.href='https://wa.me/919947746487?text='+encodeURIComponent(msg);});
+</script>
 
 </body>
 </html>
